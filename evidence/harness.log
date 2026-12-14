@@ -1,0 +1,23 @@
+case=valid-delete result=ACCEPT account-delete
+case=dst-is-src result=REJECT temDST_IS_SRC
+case=no-destination result=REJECT tecNO_DST
+case=dst-tag-needed result=REJECT tecDST_TAG_NEEDED
+case=deposit-auth-blocked result=REJECT tecNO_PERMISSION
+case=too-soon seq=900 ledger=1000 delta=255 result=REJECT tecTOO_SOON
+case=boundary-allowed seq=745 ledger=1000 result=ACCEPT account-delete
+case=owns-objects result=REJECT tecHAS_OBLIGATIONS
+case=unburned-nfts result=REJECT tecHAS_OBLIGATIONS
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=46f7fad6fd89f96addcfa7b01f344c5c9312688f3c9d037b36081a062c448896 actual=e9c298c14b45ac82e90f6f5d96399cfa57d543c8fda9f2a5a3bf243d6038fb4e result=ABORT before-regeneration
+result case=boundary-allowed final=ACCEPT account-delete expected=ACCEPT account-delete
+result case=deposit-auth-blocked final=REJECT tecNO_PERMISSION expected=REJECT tecNO_PERMISSION
+result case=dst-is-src final=REJECT temDST_IS_SRC expected=REJECT temDST_IS_SRC
+result case=dst-tag-needed final=REJECT tecDST_TAG_NEEDED expected=REJECT tecDST_TAG_NEEDED
+result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=no-destination final=REJECT tecNO_DST expected=REJECT tecNO_DST
+result case=owns-objects final=REJECT tecHAS_OBLIGATIONS expected=REJECT tecHAS_OBLIGATIONS
+result case=shrunk-manifest final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=too-soon final=REJECT tecTOO_SOON expected=REJECT tecTOO_SOON
+result case=unburned-nfts final=REJECT tecHAS_OBLIGATIONS expected=REJECT tecHAS_OBLIGATIONS
+result case=valid-delete final=ACCEPT account-delete expected=ACCEPT account-delete
+harness=PASS
